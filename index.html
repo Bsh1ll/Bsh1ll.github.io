@@ -435,6 +435,15 @@ html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero
 .coin .cshine{animation:coinShine 5.5s ease-in-out infinite}
 @keyframes coinShine{0%,45%{transform:translateX(0)}100%{transform:translateX(560px)}}
 @media(prefers-reduced-motion:reduce){.rcoin,.coin .cshine{animation:none}}
+
+.stages{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;counter-reset:st}
+.stages li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-inline-start:3px solid var(--ink);padding:9px 12px;transition:transform .25s,border-color .25s,background .25s}
+.stages li:hover{transform:translateX(-4px);border-inline-start-color:var(--gold)}
+.stages i{flex:none;font:700 13px "Almarai",sans-serif;font-style:normal;color:var(--gold);min-width:20px;margin-top:2px}
+.stages b{display:block;font:600 14.5px/1.5 "Almarai",sans-serif;color:var(--ink)}
+.stages .en{display:block;font-size:12px;line-height:1.45;margin-top:2px;overflow-wrap:anywhere}
+.stages li:last-child:nth-child(odd){grid-column:1/-1}
+@media(max-width:600px){.stages{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -502,17 +511,8 @@ html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero
         <li><i>5</i><div dir="ltr" style="text-align:right">Best Ecosystem for Cybersecurity</div></li>
         <li><i>6</i><div>المشاركة الفعّالة في جميع المراحل<span class="en">Active participation in every phase</span></div></li>
       </ol>
-      <span class="kind" style="margin-top:22px">المنهج<span class="en">Curriculum</span></span>
-      <div class="areas">
-        <div><b>الحواسيب</b><span class="en">Computer Forensics</span></div>
-        <div><b>الهواتف</b><span class="en">Mobile Forensics</span></div>
-        <div><b>الشبكات</b><span class="en">Network Forensics</span></div>
-        <div><b>الاستجابة للحوادث</b><span class="en">Incident Response</span></div>
-        <div><b>البرمجيات الخبيثة</b><span class="en">Malware Analysis</span></div>
-        <div><b>العملات الرقمية</b><span class="en">Cryptocurrency Forensics</span></div>
-        <div><b>الطائرات المسيّرة</b><span class="en">Drone Forensics</span></div>
-        <div><b>المدن الذكية</b><span class="en">Smart City Forensics</span></div>
-      </div>
+      <span class="kind" style="margin-top:22px">مراحل المعسكر · 11 مرحلة على مدى 3 أشهر من التدريب المكثف<span class="en">Bootcamp stages · 11 stages over 3 months of intensive training</span></span>
+      <ol class="stages"><li><i>1</i><div><b>الجرائم السيبرانية العابرة للحدود والقانون الجنائي الرقمي</b><span class="en">Transnational Cybercrime &amp; Digital Criminal Law</span></div></li><li><i>2</i><div><b>مبادئ التحقيق الجنائي وحفظ الأدلة وسلسلة الحيازة</b><span class="en">Forensic Investigation Principles, Evidence Preservation &amp; Chain of Custody</span></div></li><li><i>3</i><div><b>التحقيق الجنائي في الحواسيب وتحليل الآثار الرقمية</b><span class="en">Computer Forensics &amp; Digital Artifact Analysis</span></div></li><li><i>4</i><div><b>التحقيق الجنائي في الأجهزة المحمولة واستخراج البيانات</b><span class="en">Mobile Device Forensics &amp; Data Extraction</span></div></li><li><i>5</i><div><b>التحقيق الجنائي في الشبكات وتحليل حركة البيانات</b><span class="en">Network Forensics &amp; Traffic Analysis</span></div></li><li><i>6</i><div><b>كشف التهديدات وتحليلها والاستجابة للحوادث</b><span class="en">Threat Detection, Analysis &amp; Incident Response</span></div></li><li><i>7</i><div><b>استخبارات التهديدات السيبرانية</b><span class="en">Cyber Threat Intelligence (CTI)</span></div></li><li><i>8</i><div><b>تحليل البرمجيات الخبيثة والهندسة العكسية</b><span class="en">Malware Analysis &amp; Reverse Engineering</span></div></li><li><i>9</i><div><b>التحقيق الجنائي في المدن الذكية وإنترنت الأشياء</b><span class="en">Smart City &amp; IoT Forensics</span></div></li><li><i>10</i><div><b>التحقيق الجنائي في الذكاء الاصطناعي والوكلاء الأذكياء</b><span class="en">AI Forensics &amp; Intelligent Agent Investigations</span></div></li><li><i>11</i><div><b>التحقيق الجنائي في العملات الرقمية</b><span class="en">Cryptocurrency Forensics</span></div></li></ol>
     </div>
     </div>
   </div>
