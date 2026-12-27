@@ -353,6 +353,22 @@ p.en{margin:4px 0 0}
 .confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:11;pointer-events:none;animation:fall linear forwards}
 @keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .mark,.cur{animation:none}*{animation-duration:.01ms!important}}
+
+.grad{display:flex;gap:18px;align-items:center;margin-top:18px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;transition:transform .25s,box-shadow .25s}
+.grad:hover{transform:translateY(-4px);box-shadow:0 14px 30px -18px #1d383380}
+.seal{flex:none;width:88px;height:88px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f3dca8,var(--gold) 70%);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 0 0 4px #fff,0 0 0 6px var(--gold);transform:rotate(-8deg);transition:transform .5s}
+.grad:hover .seal{transform:rotate(8deg) scale(1.05)}
+.seal b{font:800 21px/1 "Almarai",sans-serif}.seal span{font:600 12px "Almarai",sans-serif}
+.grad .dot{display:inline-flex;align-items:baseline;gap:8px;font:600 13px "Almarai",sans-serif;color:var(--gold);border:1px solid var(--gold);border-radius:99px;padding:2px 12px;margin-bottom:6px}
+.grad .dot::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold);align-self:center}
+.grad .dot .en{font-size:11px;margin:0;color:var(--gold)}
+.grad .gt{display:block;font:700 18px "Almarai",sans-serif;color:var(--ink)}
+.achv{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.achv li{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);padding:10px 12px;font:600 15px/1.5 "Almarai",sans-serif;color:var(--ink);transition:all .25s}
+.achv li:hover{border-color:var(--gold);transform:translateY(-3px)}
+.achv i{flex:none;font:700 13px "Almarai",sans-serif;font-style:normal;background:var(--gold);color:#fff;width:22px;height:22px;display:grid;place-items:center;margin-top:2px}
+.achv .en{font:400 12px "IBM Plex Sans Arabic",sans-serif;display:block}
+@media(max-width:600px){.achv{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
 <body>
@@ -406,10 +422,19 @@ p.en{margin:4px 0 0}
         <div><b>تفرغ كامل</b><span>لخريجي الأمن السيبراني<span class="en">Full-time · Cyber graduates</span></span></div>
       </div>
       <p class="prep">يؤهل لشهادات <bdi>GNFA · CHFI · CySA+ · GCIA · CND</bdi><span class="en">Prepares for GNFA, CHFI, CySA+, GCIA and CND</span></p>
-      <div class="badge"><b>تخرجت ضمن نخبة طلاب المعسكر</b><span class="en">Graduated among the bootcamp's top students</span></div>
+      <div class="grad"><div class="seal" aria-hidden="true"><b>نخبة</b><span>الدفعة</span></div><div><span class="dot">خريجة الدفعة الثالثة<span class="en">Cohort 3 graduate</span></span><b class="gt">تخرجت ضمن نخبة طلاب المعسكر</b><span class="en">Graduated among the bootcamp's elite students</span></div></div>
     </div>
     <div class="tq-b">
-      <span class="kind">المنهج · المسه لتكتشف<span class="en">Curriculum · touch to explore</span></span>
+      <span class="kind">الإنجازات<span class="en">Achievements</span></span>
+      <ol class="achv">
+        <li><i>1</i><div>المركز الأول في تحديات CTF في التشفير وتحليل البرمجيات الخبيثة<span class="en">1st place, CTF challenges in cryptography &amp; malware analysis</span></div></li>
+        <li><i>2</i><div>المركز الثاني في تحدي «عقلية المحقق»<span class="en">2nd place, «Investigator Mindset» challenge</span></div></li>
+        <li><i>3</i><div>ضمن قائمة المتميزين في أكاديمية طويق<span class="en">Tuwaiq Academy outstanding students list</span></div></li>
+        <li><i>4</i><div>تقديم مبادرة توعوية في الأمن السيبراني<span class="en">Delivered a cybersecurity awareness initiative</span></div></li>
+        <li><i>5</i><div dir="ltr" style="text-align:right">Best Ecosystem for Cybersecurity</div></li>
+        <li><i>6</i><div>المشاركة الفعّالة في جميع المراحل<span class="en">Active participation in every phase</span></div></li>
+      </ol>
+      <span class="kind" style="margin-top:22px">المنهج<span class="en">Curriculum</span></span>
       <div class="areas">
         <div><b>الحواسيب</b><span class="en">Computer Forensics</span></div>
         <div><b>الهواتف</b><span class="en">Mobile Forensics</span></div>
