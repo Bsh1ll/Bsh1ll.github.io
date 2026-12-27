@@ -331,27 +331,11 @@ p.en{margin:4px 0 0}
 .more[open] p{animation:pop .35s both}
 .bigc .num{transition:color .3s}.bigc:hover .num{color:var(--gold2)}
 .vid button{transition:transform .25s,background .25s}.vid:hover button{transform:scale(1.12)}
-.gm{max-width:780px;margin:0 auto;border:2px solid var(--ink);background:#0f1f1b;color:#d5e0dc;padding:clamp(16px,3vw,26px)}
-.gtop{display:flex;justify-content:space-between;font:600 14px "Almarai",sans-serif;color:var(--gold2);margin-bottom:12px}
-.glog{display:grid;gap:8px}
-.glog button{all:unset;cursor:pointer;direction:ltr;text-align:left;font:500 13.5px/1.5 "JetBrains Mono",monospace;padding:10px 12px;border:1px solid #ffffff26;background:#ffffff08;transition:all .2s;overflow-wrap:anywhere}
-.glog button:hover{border-color:var(--gold2);background:#ffffff14;transform:translateX(4px)}
-.glog button.ok{border-color:#5fd39a;background:#5fd39a22}
-.glog button.no{border-color:#ff7a7a;background:#ff7a7a1f;animation:shake .4s}
-.glog.done button{pointer-events:none}
-@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
-.gfb{min-height:3.4em;margin:14px 0 6px;font-size:15px}
-.gfb .en{color:#a9bdb6;font-size:13px}
-.gbtn{font:600 15px "Almarai",sans-serif;background:var(--gold);color:#fff;border:0;padding:9px 22px;cursor:pointer;display:inline-flex;gap:8px;align-items:baseline;transition:transform .2s}
-.gbtn[hidden]{display:none}
-.gbtn small{font-size:12px;opacity:.85}.gbtn:hover{transform:scale(1.05)}
 .lk em{font-style:normal;font-size:12px;color:var(--gold);margin-inline-start:6px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:10px 20px;font:600 15px "Almarai",sans-serif;opacity:0;transition:all .35s;z-index:10;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 #top2{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;opacity:0;transform:scale(.6);transition:all .3s;z-index:8}
 #top2.show{opacity:1;transform:none}#top2:hover{background:var(--gold)}
-.confetti{position:fixed;top:-12px;width:9px;height:14px;z-index:11;pointer-events:none;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .mark,.cur{animation:none}*{animation-duration:.01ms!important}}
 
 .grad{display:flex;gap:18px;align-items:center;margin-top:18px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;transition:transform .25s,box-shadow .25s}
@@ -557,15 +541,6 @@ p.en{margin:4px 0 0}
   <div class="tiles" id="tiles"></div>
 </div></section>
 
-<section class="band" id="game"><div class="wrap">
-  <div class="hd"><h2>تحدي المحلل 🕵️</h2><p class="en">Analyst challenge</p><p class="teaser">ثلاث جولات سريعة. اضغط على السطر المشبوه في السجلات.<span class="en">Three quick rounds. Tap the suspicious log line.</span></p></div>
-  <div class="gm rv">
-    <div class="gtop"><span id="gRound">الجولة 1 من 3 · Round 1/3</span><span id="gScore">⭐ 0</span></div>
-    <div class="glog" id="gLog"></div>
-    <p class="gfb" id="gFb" aria-live="polite"></p>
-    <button class="gbtn" id="gNext" hidden>التالي ←<small>Next</small></button>
-  </div>
-</div></section>
 <div class="sadu" aria-hidden="true"></div>
 <section class="band contact" id="contact"><div class="wrap">
   <h2>التواصل</h2>
@@ -642,26 +617,6 @@ const fl=document.querySelector('.flt');if(fl)fl.addEventListener('click',e=>{co
 // toast + copy
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)};
 document.querySelectorAll('[data-copy]').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(a.dataset.copy).then(()=>toast('تم نسخ البريد ✓ · Email copied'),()=>{location.href=a.href})}));
-// confetti
-const confetti=()=>{if(RM)return;const cs=['#b8894a','#e9c98f','#1d3833','#5fd39a','#ffffff'];for(let i=0;i<70;i++){const d=document.createElement('i');d.className='confetti';d.style.left=Math.random()*100+'vw';d.style.background=cs[i%cs.length];d.style.animationDuration=(1.6+Math.random()*1.6)+'s';d.style.animationDelay=(Math.random()*.4)+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}};
-// game
-const R=[
- {l:["09:12:04 sshd: Accepted publickey for admin from 10.0.0.5","09:12:09 sshd: Failed password for root from 185.220.101.4 (x412)","09:13:30 cron: (backup) CMD /usr/local/bin/backup.sh","09:14:02 nginx: GET /index.html 200"],a:1,
-  w:["412 محاولة دخول فاشلة على root من عنوان خارجي: هجوم تخمين كلمات مرور.","412 failed root logins from an external IP: a brute-force attack."]},
- {l:["winword.exe opened Invoice_Q4.docx","winword.exe → powershell.exe -enc JABjAGwAaQBlAG4AdAA...","explorer.exe → chrome.exe","svchost.exe → wuauclt.exe (Windows Update)"],a:1,
-  w:["Word يشغّل PowerShell بأمر مشفّر: علامة كلاسيكية لمستند ماكرو خبيث.","Word spawning encoded PowerShell: a classic malicious macro sign."]},
- {l:["DNS query: update.microsoft.com","DNS query: a9f3k2qz7x.work.gd (every 12s)","DNS query: www.google.com","DNS query: outlook.office365.com"],a:1,
-  w:["نطاق عشوائي على DNS ديناميكي يُطلب كل 12 ثانية: نبضات خادم تحكم (C2)، تماماً مثل XWorm.","A random dynamic-DNS domain queried every 12s: C2 beaconing, just like XWorm."]}
-];
-let gi=0,sc=0;const gL=document.getElementById('gLog'),gF=document.getElementById('gFb'),gN=document.getElementById('gNext'),gR=document.getElementById('gRound'),gS=document.getElementById('gScore');
-const draw=()=>{const r=R[gi];gL.className='glog';gR.textContent=`الجولة ${gi+1} من ${R.length} · Round ${gi+1}/${R.length}`;gF.innerHTML='';gN.hidden=true;
-  gL.innerHTML=r.l.map((x,i)=>`<button data-i="${i}">${x.replace(/</g,'&lt;')}</button>`).join('')};
-if(gL){gL.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||gL.classList.contains('done'))return;const r=R[gi],ok=+b.dataset.i===r.a;
-  gL.classList.add('done');gL.children[r.a].classList.add('ok');if(!ok)b.classList.add('no');else{sc++;gS.textContent='⭐ '+sc}
-  gF.innerHTML=(ok?'✅ أحسنت! ':'❌ قريبة! ')+r.w[0]+`<span class="en">${(ok?'Nice! ':'Close! ')+r.w[1]}</span>`;
-  gN.hidden=false;gN.innerHTML=gi<R.length-1?'التالي ←<small>Next</small>':'العب مجدداً ↻<small>Play again</small>';
-  if(gi===R.length-1){gF.innerHTML+=`<br><b>النتيجة: ${sc} من ${R.length}</b> ${sc===R.length?'🏆 محللة/محلل SOC بالفطرة!':''}<span class="en">Score: ${sc}/${R.length}${sc===R.length?' 🏆 A natural SOC analyst!':''}</span>`;if(sc===R.length)confetti()}});
- gN.onclick=()=>{if(gi<R.length-1)gi++;else{gi=0;sc=0;gS.textContent='⭐ 0'}draw()};draw()}
 })();
 </script>
 </body>
