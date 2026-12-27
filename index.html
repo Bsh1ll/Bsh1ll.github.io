@@ -424,8 +424,8 @@ html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero
 @media(prefers-reduced-motion:reduce){.grad .gt{animation:none;color:var(--ink);background:none}}
 
 .grad{position:relative}
-.grad .gstar{position:absolute;top:-11px;left:-11px;width:24px;height:24px;fill:#c9973f;filter:drop-shadow(0 2px 3px #b8894a66);animation:twinkle 3.6s ease-in-out infinite}
-@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.15) rotate(18deg);fill:#e2b86c}}
+.grad .gstar{position:absolute;top:-15px;left:-15px;width:32px;height:32px;fill:#c9973f;filter:drop-shadow(0 2px 3px #b8894a66);animation:twinkle 3.6s ease-in-out infinite}
+@keyframes twinkle{0%,100%{transform:rotate(-18deg) scale(1)}50%{transform:rotate(-6deg) scale(1.12);fill:#e2b86c}}
 .areas .en{font-size:12.5px;overflow-wrap:anywhere;line-height:1.5}
 .areas div{min-width:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.grad .gstar{animation:none}}
