@@ -429,6 +429,12 @@ html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero
 .areas .en{font-size:12.5px;overflow-wrap:anywhere;line-height:1.5}
 .areas div{min-width:0;overflow:hidden}
 @media(prefers-reduced-motion:reduce){.grad .gstar{animation:none;transform:rotate(-35deg)}}
+
+.rcoin{animation:coinFloat 7s ease-in-out infinite}
+@keyframes coinFloat{0%,100%{transform:perspective(900px) translateY(0) rotateY(-10deg)}50%{transform:perspective(900px) translateY(-8px) rotateY(10deg)}}
+.coin .cshine{animation:coinShine 5.5s ease-in-out infinite}
+@keyframes coinShine{0%,45%{transform:translateX(0)}100%{transform:translateX(560px)}}
+@media(prefers-reduced-motion:reduce){.rcoin,.coin .cshine{animation:none}}
 </style>
 </head>
 <body>
@@ -564,6 +570,9 @@ html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero
   <text x="168" y="194" text-anchor="middle" direction="ltr" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="104" fill="#1d3833">1</text>
   <text x="168" y="216" text-anchor="middle" direction="ltr" font-family="Georgia,serif" font-size="14" fill="#1d3833" letter-spacing="1">RIYAL</text>
   <text x="168" y="229" text-anchor="middle" direction="ltr" font-family="Georgia,serif" font-size="6.5" fill="#3f6a61" letter-spacing="1">GRADUATION PROJECT</text>
+  <defs><clipPath id="cClip"><circle cx="150" cy="150" r="148"/></clipPath>
+  <linearGradient id="cShine" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+  <g clip-path="url(#cClip)"><g transform="rotate(22 150 150)"><rect class="cshine" x="-120" y="-80" width="70" height="460" fill="url(#cShine)"/></g></g>
 </svg></div>
     <div class="rtx">
       <h3 class="rname">ريال <bdi dir="ltr">Riyal</bdi></h3>
