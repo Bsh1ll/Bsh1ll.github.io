@@ -267,6 +267,13 @@ p.en{margin:4px 0 0}
 .qf span{font-size:13px;color:#d5e0dc}
 .qf .en{display:block;font-size:12px;color:#a9bdb6}
 @media(max-width:600px){.qf{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.vid{position:relative;aspect-ratio:16/9;width:100%;max-width:720px;margin:10px 0 14px;background:#0b1512 center/cover no-repeat;border:1px solid #ffffff40;cursor:pointer;overflow:hidden}
+.vid::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,#0008)}
+.vid button{position:absolute;inset:0;margin:auto;width:76px;height:76px;border-radius:50%;border:2px solid #fff;background:#1d4a3bcc;color:#fff;font-size:28px;cursor:pointer;z-index:1;padding-left:6px}
+.vid:hover button{background:#b8894a}
+.vid span.cap{position:absolute;bottom:10px;right:12px;z-index:1;color:#fff;font-size:13px}
+.vid iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.tile .vid{max-width:none}
 </style>
 </head>
 <body>
@@ -490,6 +497,15 @@ const sk=[
 ];
 document.getElementById('sk').innerHTML=sk.map(([h,he,l])=>`<div><h3>${h}<span class="en">${he}</span></h3><ul>${l.map(x=>`<li>${x.replace(/&/g,'&amp;')}</li>`).join('')}</ul></div>`).join('');
 }
+</script>
+<script>
+document.querySelectorAll('a[href*="youtu"]').forEach(a=>{
+  const m=a.href.match(/(?:youtu\.be\/|v=)([\w-]{11})/);if(!m)return;const id=m[1];
+  const v=document.createElement('div');v.className='vid';v.style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  v.innerHTML='<button aria-label="تشغيل الفيديو · Play video">▶</button>';
+  v.addEventListener('click',()=>{v.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="Project video" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;v.style.cursor='default'},{once:true});
+  const box=a.closest('.rbs')||a.parentElement;box.parentElement.insertBefore(v,box);a.remove();if(!box.children.length)box.remove();
+});
 </script>
 </body>
 </html>
