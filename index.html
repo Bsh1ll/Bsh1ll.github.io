@@ -335,8 +335,6 @@ p.en{margin:4px 0 0}
 .lk em{font-style:normal;font-size:12px;color:var(--gold);margin-inline-start:6px}
 .toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,40px);background:var(--ink);color:#fff;padding:10px 20px;font:600 15px "Almarai",sans-serif;opacity:0;transition:all .35s;z-index:10;pointer-events:none}
 .toast.show{opacity:1;transform:translate(-50%,0)}
-#top2{position:fixed;bottom:22px;right:22px;width:46px;height:46px;border-radius:50%;border:0;background:var(--ink);color:#fff;font-size:20px;cursor:pointer;opacity:0;transform:scale(.6);transition:all .3s;z-index:8}
-#top2.show{opacity:1;transform:none}#top2:hover{background:var(--gold)}
 @media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.hero .mark,.cur{animation:none}*{animation-duration:.01ms!important}}
 
 .grad{display:flex;gap:18px;align-items:center;margin-top:18px;border:1px solid var(--line);background:var(--bg);padding:16px 18px;transition:transform .25s,box-shadow .25s}
@@ -382,24 +380,14 @@ p.en{margin:4px 0 0}
 @keyframes inOut{0%,72%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(0 0 100% 0);visibility:hidden}}
 html.seen #intro{display:none}
 /* ---- progress ring ---- */
-#top2{width:54px;height:54px;background:#fff;color:var(--ink);box-shadow:0 6px 18px -8px #1d383366;display:grid;place-items:center;padding:0}
-#top2 svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-#top2 .rb0{fill:none;stroke:var(--line);stroke-width:3}
-#top2 .rb1{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .15s}
-#top2 #pct{font:700 12px "Almarai",sans-serif;direction:ltr}
-#top2 b{position:absolute;font-size:18px;opacity:0;transition:opacity .2s}
-#top2:hover{background:var(--ink);color:#fff}#top2:hover #pct{opacity:0}#top2:hover b{opacity:1}
 /* ---- horizontal cases ---- */
 .hscroll{position:relative;margin-top:28px}
 .hs-stick{position:relative;overflow:hidden}
-.hs-bg{position:absolute;inset:auto 0 4% 0;text-align:center;font:800 clamp(120px,22vw,300px)/1 "Almarai",sans-serif;color:transparent;-webkit-text-stroke:1.5px #1d383322;pointer-events:none;user-select:none;z-index:0}
 .hscroll .tiles{position:relative;z-index:1;display:flex;align-items:flex-start;gap:20px;width:max-content;will-change:transform}
 .hscroll .tile{flex:none;width:min(400px,34vw);background:#ffffffee}
 .tile:nth-child(4n+1){border-top:4px solid var(--ink)}.tile:nth-child(4n+2){border-top:4px solid var(--gold)}.tile:nth-child(4n+3){border-top:4px solid #6f8f86}.tile:nth-child(4n){border-top:4px solid #8a6a3d}
-.hs-hint{text-align:center;font-size:13px;color:var(--mute);margin-top:12px;position:relative;z-index:1}
-@media(min-width:901px){.hscroll.pin .hs-hint{position:absolute;bottom:8px;left:0;right:0}.hscroll.pin .hs-stick{flex-direction:column;justify-content:center;align-items:flex-start}}
-@media(min-width:901px){.hscroll.pin .hs-stick{position:sticky;top:76px;height:calc(100vh - 100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
-@media(max-width:900px){.hscroll .tiles{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}.hscroll .tile{width:82vw;scroll-snap-align:center}.hs-hint::before{content:"← اسحب جانباً · Swipe ·  "}.hs-hint{font-size:0}.hs-hint::before{font-size:13px}}
+@media(min-width:901px){.hscroll.pin @media(min-width:901px){.hscroll.pin .hs-stick{position:sticky;top:76px;height:calc(100vh - 100px);display:flex;flex-direction:column;justify-content:center;align-items:flex-start}}
+@media(max-width:900px){.hscroll .tiles{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:10px;-webkit-overflow-scrolling:touch}.hscroll .tile{width:82vw;scroll-snap-align:center}}
 /* ---- finale ---- */
 .fin{display:grid;justify-items:center}
 .fin-mark{width:64px;height:64px;color:var(--ink);transform-origin:50% 100%;animation:sway 7s ease-in-out infinite}
@@ -419,6 +407,13 @@ html.seen #intro{display:none}
 .scene{overflow:hidden}
 .figs{position:relative;z-index:2;background:#fff}
 .ic.copied{border-color:var(--gold)}.ic.copied svg{background:var(--gold);border-color:var(--gold);color:#fff}
+
+.hero.play .mark{animation:inGrow 1s cubic-bezier(.2,.8,.2,1) both,sway 6s 1s ease-in-out infinite}
+.hero.play h1{animation:inUp .8s .25s both}
+.hero.play .big-en{animation:inUp .8s .4s both}
+.hero.play .role{animation:inUp .8s .55s both}
+.hero.play .now{animation:inUp .8s .7s both}
+html:not(.seen) .hero.play .mark{animation-delay:1.5s,2.5s}html:not(.seen) .hero.play h1{animation-delay:1.75s}html:not(.seen) .hero.play .big-en{animation-delay:1.9s}html:not(.seen) .hero.play .role{animation-delay:2.05s}html:not(.seen) .hero.play .now{animation-delay:2.2s}
 </style>
 </head>
 <body>
@@ -606,7 +601,7 @@ html.seen #intro{display:none}
           <path d="M184 28 l46 34" stroke="#1d3833" stroke-width="4" stroke-linecap="round"/>
         </svg></div>
   </article>
-  <div class="hscroll" id="hs"><div class="hs-stick"><div class="hs-bg" aria-hidden="true">قضايا</div><div class="tiles" id="tiles"></div><div class="hs-hint" aria-hidden="true">← مرّر للأسفل لاستعراض المزيد · Scroll to browse</div></div></div>
+  <div class="hscroll" id="hs"><div class="hs-stick"><div class="tiles" id="tiles"></div></div></div>
 </div></section>
 
 <div class="sadu" aria-hidden="true"></div>
@@ -660,16 +655,17 @@ document.querySelectorAll('a[href*="youtu"]').forEach(a=>{
   const box=a.closest('.rbs')||a.parentElement;box.parentElement.insertBefore(v,box);a.remove();if(!box.children.length)box.remove();
 });
 </script>
-<button id="top2" aria-label="للأعلى · Back to top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" class="rb0"/><circle cx="24" cy="24" r="21" class="rb1" id="ring"/></svg><span id="pct">0%</span><b>↑</b></button><div class="toast" id="toast"></div>
+<div class="toast" id="toast"></div>
 <script>
 (()=>{
 const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-// progress + back to top
-const tp=document.getElementById('top2'),ring=document.getElementById('ring'),pct=document.getElementById('pct');const C=2*Math.PI*21;ring.style.strokeDasharray=C;
-addEventListener('scroll',()=>{const h=document.documentElement;const r=h.scrollTop/(h.scrollHeight-h.clientHeight);ring.style.strokeDashoffset=C*(1-r);pct.textContent=Math.round(r*100)+'%';tp.classList.toggle('show',h.scrollTop>700)},{passive:true});
-tp.onclick=()=>scrollTo({top:0,behavior:'smooth'});
+// hero replay whenever it comes back into view
+setTimeout(()=>document.documentElement.classList.add('seen'),2300);
+const hero=document.querySelector('.hero');let heroLeft=true;
+if(hero&&!RM){const play=()=>{hero.classList.remove('play');void hero.offsetWidth;hero.classList.add('play')};
+ new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting&&e.intersectionRatio>.5){if(heroLeft){heroLeft=false;play()}}else if(!e.isIntersecting){heroLeft=true}}),{threshold:[0,.5]}).observe(hero)}
 // reveal
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in');else if(e.boundingClientRect.top>0)e.target.classList.remove('in')}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // headers draw + skyline parallax
 document.querySelectorAll('.hd').forEach(el=>io.observe(el));
@@ -681,8 +677,8 @@ const layout=()=>{if(!hs)return;tr.style.transform='';hs.style.height='';hs.clas
 const move=()=>{if(!span)return;const r=hs.getBoundingClientRect(),tot=hs.offsetHeight-st.offsetHeight,p=Math.min(1,Math.max(0,(76-r.top)/tot));tr.style.transform=`translateX(${p*span}px)`};
 addEventListener('scroll',move,{passive:true});addEventListener('resize',layout);desk.addEventListener('change',layout);setTimeout(layout,60);addEventListener('load',layout);
 // counters
-const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;co.unobserve(e.target);
-  e.target.querySelectorAll('b').forEach(b=>{const t=b.textContent.trim(),m=t.match(/^(\+?)(\d+)(.*)$/);if(!m||RM)return;const n=+m[2];let k=0;const st=performance.now();
+const co=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;
+  e.target.querySelectorAll('b').forEach(b=>{const t=(b.dataset.v||(b.dataset.v=b.textContent.trim())),m=t.match(/^(\+?)(\d+)(.*)$/);if(!m||RM)return;const n=+m[2];let k=0;const st=performance.now();
   const f=now=>{const p=Math.min(1,(now-st)/1200);b.textContent=m[1]+Math.round(n*(1-Math.pow(1-p,3)))+m[3];if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})}),{threshold:.5});
 document.querySelectorAll('.figs,.qf').forEach(el=>co.observe(el));
 // coin flip
