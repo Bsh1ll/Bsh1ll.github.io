@@ -415,6 +415,10 @@ html.seen #intro{display:none}
 .ic:hover svg{background:var(--ink);color:#fff;transform:rotate(-8deg) scale(1.08)}
 @media(max-width:760px){.ics{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:reduce){#intro{display:none}.fin-name{animation:none;color:var(--ink)!important;background:none}}
+
+.scene{overflow:hidden}
+.figs{position:relative;z-index:2;background:#fff}
+.ic.copied{border-color:var(--gold)}.ic.copied svg{background:var(--gold);border-color:var(--gold);color:#fff}
 </style>
 </head>
 <body>
@@ -612,9 +616,9 @@ html.seen #intro{display:none}
   <p class="en big-en">Bshayer Almohejeen</p>
   <p>للفرص الوظيفية والاستفسارات المهنية.<span class="en">For career opportunities and professional inquiries.</span></p>
   <div class="ics">
-    <a class="ic" href="mailto:Bshayeralmohejeen1@gmail.com" data-copy="Bshayeralmohejeen1@gmail.com"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>البريد · Email</span><b>Bshayeralmohejeen1@gmail.com</b><em>اضغط للنسخ · tap to copy</em></a>
-    <a class="ic" href="tel:+966502234538"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 3-1.8 2.2a12 12 0 0 0 7.5 7.5l2.2-1.8 3 3-2 2.6C11 19.5 4.5 13 3.9 5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>الجوال · Phone</span><b>+966 50 223 4538</b></a>
-    <a class="ic" href="https://www.linkedin.com/in/bshayer-a-" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 2.8c0-1.6 1-2.8 2.5-2.8s2.5 1 2.5 2.8v3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>LinkedIn</span><b>linkedin.com/in/bshayer-a-</b></a>
+    <a class="ic" href="mailto:Bshayeralmohejeen1@gmail.com" data-copy="Bshayeralmohejeen1@gmail.com" data-msg="تم نسخ البريد ✓ · Email copied"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z M3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>البريد · Email</span><b>Bshayeralmohejeen1@gmail.com</b><em>اضغط للنسخ · tap to copy</em></a>
+    <a class="ic" href="tel:+966502234538" data-copy="+966502234538" data-msg="تم نسخ الرقم ✓ · Number copied"><svg viewBox="0 0 24 24"><path d="M6.6 3.5l3 3-1.8 2.2a12 12 0 0 0 7.5 7.5l2.2-1.8 3 3-2 2.6C11 19.5 4.5 13 3.9 5.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg><span>الجوال · Phone</span><b>+966 50 223 4538</b><em>اضغط للنسخ · tap to copy</em></a>
+    <a class="ic" href="https://www.linkedin.com/in/bshayer-a-" target="_blank" rel="noopener" data-copy="https://www.linkedin.com/in/bshayer-a-" data-msg="تم نسخ الرابط ✓ · Link copied"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.5 10v6.5M7.5 7.3v.2M11 16.5V10m0 2.8c0-1.6 1-2.8 2.5-2.8s2.5 1 2.5 2.8v3.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg><span>LinkedIn</span><b>linkedin.com/in/bshayer-a-</b><em>اضغط للنسخ · tap to copy</em></a>
   </div>
 </div></section>
 </main>
@@ -669,7 +673,6 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.targ
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 // headers draw + skyline parallax
 document.querySelectorAll('.hd').forEach(el=>io.observe(el));
-const sky=document.querySelector('.sky');if(sky&&!RM)addEventListener('scroll',()=>{const y=scrollY;if(y<900)sky.style.transform=`translateY(${y*.12}px)`},{passive:true});
 // horizontal cases
 const hs=document.getElementById('hs'),tr=document.getElementById('tiles'),st=hs&&hs.querySelector('.hs-stick');
 let span=0;const desk=matchMedia('(min-width:901px)');
@@ -691,7 +694,7 @@ const fl=document.querySelector('.flt');if(fl)fl.addEventListener('click',e=>{co
   document.querySelectorAll('#projects [data-cat]').forEach(el=>{const show=f==='all'||el.dataset.cat===f;el.classList.toggle('hide',!show);if(show){el.classList.remove('in');void el.offsetWidth;el.classList.add('in')}});layout()});
 // toast + copy
 const toast=t=>{const el=document.getElementById('toast');el.textContent=t;el.classList.add('show');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('show'),1800)};
-document.querySelectorAll('[data-copy]').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(a.dataset.copy).then(()=>toast('تم نسخ البريد ✓ · Email copied'),()=>{location.href=a.href})}));
+document.querySelectorAll('[data-copy]').forEach(a=>a.addEventListener('click',e=>{if(!navigator.clipboard)return;e.preventDefault();navigator.clipboard.writeText(a.dataset.copy).then(()=>{toast(a.dataset.msg||'تم النسخ ✓ · Copied');a.classList.add('copied');setTimeout(()=>a.classList.remove('copied'),1400)},()=>{location.href=a.href})}));
 })();
 </script>
 </body>
